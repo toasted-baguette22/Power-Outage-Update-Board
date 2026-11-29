@@ -7,8 +7,8 @@ CS344 Web Engineering - **Assignment 1: Client-side web application**
 | **Assigned idea** | #24 - Power Outage Update Board |
 | **Group extension** | Outage reports by zone, verification, update timeline, affected-service checklist, recovery estimate notes |
 | **Concepts** | Event/status history, filtering, validation, accurate timestamp handling (APIs and authentication follow in Assignments 2-3) |
-| **Individual rule / data variant** | `<write the rule given by your instructor here>` - the verification threshold (`VERIFY_THRESHOLD`) and duplicate window (`DUPLICATE_WINDOW_HOURS`) in `js/data.js` are the easiest places to apply it |
-| **Student** | `<your name / roll number>` |
+| **Student** | Muhammad Ahmad |
+| **CMS ID (roll no.)** | 509824 |
 
 A responsive single-page app built with semantic HTML, CSS and vanilla JavaScript only (no frameworks, no backend).
 
