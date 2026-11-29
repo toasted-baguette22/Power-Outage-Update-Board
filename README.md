@@ -71,6 +71,11 @@ assignment-2/
 
 ## Database schema
 
+![Database schema (ER diagram)](docs/schema-er.png)
+
+<details>
+<summary>Mermaid source (renders as a live diagram on GitHub)</summary>
+
 ```mermaid
 erDiagram
     zones ||--o{ outages : "has"
@@ -78,36 +83,51 @@ erDiagram
     outages ||--o{ outage_services : "affects"
     outages ||--o{ confirmations : "confirmed by"
     outages ||--o{ timeline_events : "logs"
-    zones { text code PK
-            text name }
-    services { text key PK
-               text label }
-    outages { int id PK
-              text zone_code FK
-              text reporter_name
-              text email
-              text severity
-              text description
-              text started_at
-              text status
-              text etr_at
-              text etr_note
-              text restored_at
-              text owner_token
-              text created_at
-              text updated_at }
-    outage_services { int outage_id FK
-                      text service_key FK }
-    confirmations { int id PK
-                    int outage_id FK
-                    text voter_token
-                    text created_at }
-    timeline_events { int id PK
-                      int outage_id FK
-                      text event_type
-                      text message
-                      text created_at }
+
+    zones {
+        text code PK
+        text name
+    }
+    services {
+        text key PK
+        text label
+    }
+    outages {
+        int id PK
+        text zone_code FK
+        text reporter_name
+        text email
+        text severity
+        text description
+        text started_at
+        text status
+        text etr_at
+        text etr_note
+        text restored_at
+        text owner_token
+        text created_at
+        text updated_at
+    }
+    outage_services {
+        int outage_id FK
+        text service_key FK
+    }
+    confirmations {
+        int id PK
+        int outage_id FK
+        text voter_token
+        text created_at
+    }
+    timeline_events {
+        int id PK
+        int outage_id FK
+        text event_type
+        text message
+        text created_at
+    }
 ```
+
+</details>
 
 Constraints enforced by the database itself: `CHECK` on severity, status, event type and text lengths; foreign keys with `ON DELETE CASCADE`; `UNIQUE (outage_id, voter_token)` so a visitor can confirm a report only once. All timestamps are stored as UTC ISO-8601 text (`2026-11-29T16:30:00Z`) and shown in each viewer's own time zone; the server also sends its clock so durations stay right even when a device clock is wrong.
 
