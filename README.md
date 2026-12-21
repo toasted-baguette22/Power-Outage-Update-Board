@@ -44,16 +44,30 @@ You need **Node.js 20.19+** (or 22.12+) and either a local MongoDB server or a M
 
 **Option B — MongoDB Atlas**
 
-1. Create a cluster in [MongoDB Atlas](https://www.mongodb.com/atlas) and create a database user.
-2. In Atlas **Network Access**, allow your current IP address. Avoid `0.0.0.0/0` except for temporary testing.
-3. Use **Connect → Drivers** to copy the connection URI. Replace the username, password, and cluster host placeholders. URL-encode special characters in the database user's password.
-4. Put the URI in `MONGODB_URI` in `server/.env`. Example shape:
+1. Sign in to [MongoDB Atlas](https://cloud.mongodb.com/). Create an organization if needed, then create a project for this coursework (for example, `Power Outage Board`).
+2. Create a cluster in that project. The free/shared option is enough for a local coursework demo. Wait until the cluster is ready.
+3. Create a **database user** for the application:
+   - In the project sidebar, open **Security → Database Access** (some Atlas layouts label this **Database & Network Access**), then choose **Add New Database User**.
+   - Select password authentication and create a username and a strong password. This is a MongoDB database user—not your Atlas website login and not an Atlas API key.
+   - Grant the built-in **readWrite** role on the `power_outage_board` database. Avoid broad Atlas administration roles for the app database user.
+   - Save the username/password in a password manager. If the password includes reserved URI characters such as `@`, `:`, `/`, `?`, `#`, or `%`, URL-encode those characters in the password portion of the URI.
+4. Allow the computer running the API to connect:
+   - Open **Security → Network Access** (or **IP Access List**) in the same project and select **Add IP Address**.
+   - For local development, choose **Add Current IP Address** and save. Allow a short time for Atlas to apply the rule.
+   - For a deployed API, allow the API host's stable outbound IP address instead. Your computer's IP does not allow a separate hosted server to connect. Avoid `0.0.0.0/0`; it allows connections from every IP address.
+5. Copy the application connection string:
+   - Open **Database → Clusters/Database Deployments**, select **Connect → Drivers**, and choose the Node.js driver if Atlas asks.
+   - Copy the `mongodb+srv://` URI. Replace its username/password placeholders, and make sure the database name is `power_outage_board`. Keep the query options Atlas supplies.
+   - The URI has this shape:
 
    ```text
-   mongodb+srv://<db_user>:<url_encoded_password>@<cluster-host>/power_outage_board?retryWrites=true&w=majority
+   mongodb+srv://myAppUser:myEncodedPassword@cluster0.example.mongodb.net/power_outage_board?retryWrites=true&w=majority
    ```
 
-   Never paste Atlas credentials into source code, screenshots, chat, or a committed file.
+   The host above is only an example; use the exact cluster host Atlas provides. Never paste real Atlas credentials into source code, screenshots, chat, or a committed file.
+6. Put this URI in the API `.env` file as described below, then start the API and run its seed command. If the seed completes and `http://localhost:5000/api/health` returns `{"status":"ok"}`, the application connected. **Seeding deletes and recreates this app's demo users, outages, and subscriptions in the configured database. Use a new or disposable database, not data you need to keep.**
+
+> **This application does not use an Atlas Administration API key to connect to the database.** Atlas Admin API keys manage Atlas resources through administrative HTTP endpoints; they do not grant the application database access. The app uses the database user's username/password in `MONGODB_URI`.
 
 ### 2. Configure the API environment
 
@@ -69,7 +83,7 @@ On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`. Open t
 | Variable | Required | Purpose | Local example |
 |---|---|---|---|
 | `PORT` | No | Express API port | `5000` |
-| `MONGODB_URI` | Yes | MongoDB connection string | `mongodb://127.0.0.1:27017/power_outage_board` |
+| `MONGODB_URI` | Yes | MongoDB connection string: local MongoDB or Atlas `mongodb+srv://` URI | `mongodb://127.0.0.1:27017/power_outage_board` |
 | `JWT_SECRET` | Yes | Signs login tokens; use a private random value | Generate a value as below |
 | `CLIENT_ORIGIN` | No | Browser origin allowed by CORS | `http://localhost:5173` |
 
@@ -82,7 +96,13 @@ JWT_SECRET=paste_the_generated_random_value_here
 CLIENT_ORIGIN=http://localhost:5173
 ```
 
-For Atlas, replace only `MONGODB_URI` with your Atlas `mongodb+srv://...` connection string. Do not put angle brackets around the JWT value or commit the actual `.env` file.
+For Atlas, replace `MONGODB_URI` with the full URI from **Connect → Drivers**, including the `power_outage_board` database name and query options. For example:
+
+```dotenv
+MONGODB_URI=mongodb+srv://myAppUser:myEncodedPassword@cluster0.example.mongodb.net/power_outage_board?retryWrites=true&w=majority
+```
+
+Replace the example username, password, and host with your own values. Do not include `<` or `>` around them. Do not put angle brackets around the JWT value or commit the actual `.env` file.
 
 Generate a random JWT secret with Node.js:
 
@@ -103,6 +123,14 @@ npm run dev
 ```
 
 `npm run seed` **deletes and recreates** the demo users, reports, and subscriptions in the database named in `MONGODB_URI`. Use a separate, disposable database for this assignment; do not point the seed script at production data.
+
+#### Atlas connection troubleshooting
+
+- **IP not allowed or connection times out:** add the current API host's public outbound IP under the Atlas project's Network Access list. For local work, this is the public IP of the computer running `npm run dev`. Retry after Atlas applies the change.
+- **Authentication failed:** make sure the URI uses a **Database Access** user (not your Atlas account), the correct password, and a database role that permits access. URL-encode reserved characters in the URI password.
+- **URI parse or DNS SRV error:** copy the complete URI from **Connect → Drivers**, preserving `mongodb+srv://` and Atlas's query options. Check that the cluster is running and your network permits DNS access.
+- **Seeded records do not appear in the app:** make sure both the seed command and API use the same `server/.env` and `MONGODB_URI`.
+- **API key question:** this app uses a MongoDB database user's credentials—not an Atlas Admin API key.
 
 ### 4. Run the React client
 
