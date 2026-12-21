@@ -1,4 +1,6 @@
-# Test Cases - Assignment 2
+# Test Cases - Assignment 2 (PHP/PDO)
+
+This file documents the PHP/SQLite Assignment 2 test suite. For the current React/Express/MongoDB Assignment 3 tests and manual walkthrough, see [`TESTING.md`](../TESTING.md).
 
 Run all automated tests with `php tests/run.php` (starts its own server and a temporary database; nothing in `data/` is touched).
 

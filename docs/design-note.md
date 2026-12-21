@@ -6,9 +6,9 @@
 
 **GitHub repo:** <https://github.com/toasted-baguette22/Power-Outage-Update-Board.git>
 
-**GitHub Pages deployment:** <https://toasted-baguette22.github.io/Power-Outage-Update-Board/>
+**Assignment 1 GitHub Pages demo (static prototype):** <https://toasted-baguette22.github.io/Power-Outage-Update-Board/>
 
-This note covers both stages of the project: **Part 1** is Assignment 1 (client-side prototype) and **Part 2** is Assignment 2 (PHP, PDO and Fetch).
+> **Scope:** This is the historical design note for Assignment 1 (client-side prototype) and Assignment 2 (PHP, PDO and Fetch). The current Assignment 3 MERN setup is in [`README.md`](../README.md), with the manual walkthrough in [`TESTING.md`](../TESTING.md).
 
 ---
 
@@ -36,7 +36,7 @@ This note covers both stages of the project: **Part 1** is Assignment 1 (client-
 | Implementation | Semantic HTML, CSS (variables, Grid, Flexbox, media queries), vanilla JavaScript (arrays, functions, events, DOM). |
 | Testing | Manual and scripted browser checks: filters, empty state, invalid input, duplicate warning, verification threshold, desk updates, 3 viewport widths, no horizontal overflow, no console errors. |
 | Deployment | Source on GitHub; runs by opening `index.html` or via GitHub Pages (static hosting, no backend needed). |
-| Maintenance | Assignment 2 adds PHP/PDO persistence; Assignment 3 re-implements in React/Express/MongoDB. Thresholds live in `js/data.js` for easy change. |
+| Maintenance | Assignment 2 added PHP/PDO persistence; Assignment 3 continues the app with React/Express/MongoDB. In the Assignment 1 prototype, thresholds were configured in `js/data.js`. |
 
 ## 1.3 Browser client vs server
 

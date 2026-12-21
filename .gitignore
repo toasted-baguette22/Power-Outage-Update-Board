@@ -3,4 +3,7 @@ data/*.sqlite
 data/*.sqlite-*
 *.log
 node_modules/
+client/dist/
+client/.env.local
+server/.env.local
 .DS_Store
