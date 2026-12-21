@@ -9,7 +9,7 @@ Install Node.js 20.19+ (or 22.12+) and either MongoDB Community Server or an Atl
 Terminal 1:
 
 ```bash
-cd assignment-3/server
+cd server
 cp .env.example .env
 ```
 
@@ -24,7 +24,7 @@ npm run dev
 Terminal 2:
 
 ```bash
-cd assignment-3/client
+cd client
 npm ci
 npm run dev
 ```
@@ -82,7 +82,7 @@ Use an outage that has not already reached the verification threshold when testi
 From the repository root, run:
 
 ```bash
-cd assignment-3/server
+cd server
 npm ci
 npm test
 ```

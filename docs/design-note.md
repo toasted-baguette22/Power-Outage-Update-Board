@@ -8,7 +8,7 @@
 
 **Assignment 1 GitHub Pages demo (static prototype):** <https://toasted-baguette22.github.io/Power-Outage-Update-Board/>
 
-> **Scope:** This is the historical design note for Assignment 1 (client-side prototype) and Assignment 2 (PHP, PDO and Fetch). The current Assignment 3 MERN setup and walkthrough are in [`assignment-3/README.md`](../assignment-3/README.md) and [`assignment-3/TESTING.md`](../assignment-3/TESTING.md).
+> **Scope:** This is the historical design note for Assignment 1 (client-side prototype) and Assignment 2 (PHP, PDO and Fetch). The current Assignment 3 MERN setup is in [`README.md`](../README.md), with the manual walkthrough in [`TESTING.md`](../TESTING.md).
 
 ---
 
